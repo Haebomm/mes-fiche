@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Mes Fiches BTS MCO</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #D94F3D;
+  --redlight: #F9EAE8;
+  --redborder: #E8A89E;
+  --reddark: #A83020;
+  --dark: #1A0F0C;
+  --bg: #F2E8E6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); min-height: 100vh; }
+
+/* ---- HOME ---- */
+.home { display: flex; flex-direction: column; min-height: 100vh; }
+
+.topbar {
+  background: var(--dark);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 50;
+}
+.topbar-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; color: #fff; }
+.topbar-title span { color: var(--red); }
+.topbar-sub { font-size: 11px; color: #aaa; margin-top: 1px; }
+
+.search-wrap { padding: 14px 16px 8px; position: relative; }
+.search-icon { position: absolute; left: 28px; top: 50%; transform: translateY(-50%); color: var(--red); width: 16px; height: 16px; }
+.search-box {
+  width: 100%; padding: 10px 14px 10px 38px;
+  border: 1.5px solid var(--redborder); border-radius: 12px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px;
+  background: white; outline: none; color: var(--dark);
+}
+.search-box:focus { border-color: var(--red); }
+
+.matiere-section { padding: 4px 0 16px; }
+.matiere-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--red);
+  padding: 10px 18px 6px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.matiere-count {
+  background: var(--redlight); color: var(--reddark);
+  font-size: 9px; font-weight: 700; padding: 2px 8px;
+  border-radius: 10px; letter-spacing: 0; text-transform: none;
+}
+
+.fiche-card {
+  margin: 5px 14px;
+  background: white;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 13px;
+  box-shadow: 0 2px 10px rgba(180,60,40,.07);
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.15s;
+  -webkit-user-select: none;
+}
+.fiche-card:active { transform: scale(0.98); border-color: var(--redborder); }
+.fiche-num {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--redlight); color: var(--reddark);
+  font-size: 14px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; border: 1.5px solid var(--redborder);
+  font-family: 'Playfair Display', serif;
+}
+.fiche-info { flex: 1; }
+.fiche-name { font-size: 14px; font-weight: 600; color: var(--dark); line-height: 1.3; }
+.fiche-sub { font-size: 11px; color: #aaa; margin-top: 2px; }
+.fiche-arrow { color: var(--redborder); font-size: 20px; }
+
+.empty { text-align: center; padding: 40px 20px; color: #bbb; font-size: 14px; }
+
+/* ---- VIEWER ---- */
+.viewer { display: none; flex-direction: column; height: 100vh; }
+
+.viewer-bar {
+  background: var(--dark);
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+  position: sticky; top: 0; z-index: 50;
+  flex-shrink: 0;
+}
+.btn-back {
+  background: rgba(255,255,255,0.1); border: none;
+  color: white; width: 36px; height: 36px; border-radius: 10px;
+  font-size: 20px; cursor: pointer; display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+}
+.viewer-bar-title {
+  flex: 1; font-family: 'Playfair Display', serif;
+  font-size: 14px; font-weight: 700; color: white;
+  line-height: 1.2; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.btn-print {
+  background: var(--red); border: none; color: white;
+  padding: 8px 12px; border-radius: 10px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; flex-shrink: 0;
+}
+
+.nav-bar {
+  background: white; border-top: 1px solid #F0E0DC;
+  padding: 10px 16px; display: flex; gap: 8px;
+  position: sticky; bottom: 0; flex-shrink: 0;
+}
+.btn-nav {
+  flex: 1; padding: 10px;
+  border: 1.5px solid var(--redborder);
+  background: var(--redlight); color: var(--reddark);
+  border-radius: 10px; font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-nav:disabled { opacity: 0.3; cursor: default; }
+.btn-nav:not(:disabled):active { background: var(--red); color: white; border-color: var(--red); }
+
+.fiche-content {
+  flex: 1; overflow-y: auto; background: var(--bg);
+  padding: 16px;
+}
+
+/* Scale fiche for mobile */
+.fiche-inner {
+  background: white; border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(180,60,40,.1);
+}
+.fiche-inner * { max-width: 100% !important; }
+.fiche-inner body, .fiche-rendered {
+  font-family: 'DM Sans', sans-serif !important;
+  background: white !important;
+  width: 100% !important;
+  padding: 16px !important;
+  margin: 0 !important;
+}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div class="home" id="homeView">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">Mes <span>Fiches</span></div>
+      <div class="topbar-sub">BTS MCO</div>
+    </div>
+    <div style="font-size:11px;color:#aaa;text-align:right">4 fiches</div>
+  </div>
+
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input class="search-box" type="search" id="searchInput" placeholder="Rechercher une fiche…">
+  </div>
+
+  <div id="ficheList"></div>
+</div>
+
+<!-- VIEWER -->
+<div class="viewer" id="viewerView">
+  <div class="viewer-bar">
+    <button class="btn-back" onclick="goHome()">‹</button>
+    <div class="viewer-bar-title" id="viewerTitle"></div>
+    <button class="btn-print" onclick="window.print()">🖨️</button>
+  </div>
+  <div class="fiche-content" id="ficheContent"></div>
+  <div class="nav-bar">
+    <button class="btn-nav" id="btnPrev" onclick="navigate(-1)">‹ Précédente</button>
+    <button class="btn-nav" id="btnNext" onclick="navigate(1)">Suivante ›</button>
+  </div>
+</div>
+
+<script>
+const FICHES = [
+  {
+    id: 1, num: "1", matiere: "Management de l'équipe commerciale",
+    name: "Les Étapes du Recrutement",
+    content: `<div style="font-family:sans-serif;padding:4px">
+<p style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#D94F3D;margin-bottom:8px">Fiche 1 — Management de l'équipe commerciale</p>
+<h2 style="font-family:Georgia,serif;font-size:22px;font-weight:900;color:#1A0F0C;margin-bottom:10px">Les Étapes du Recrutement</h2>
+<p style="font-size:12px;color:#4A2820;line-height:1.7;margin-bottom:14px"><strong>Le recrutement est un enjeu stratégique</strong> pour toute unité commerciale, lui permettant d'assurer sa pérennité, de répondre à la concurrence, de s'adapter aux évolutions en matière de compétences et de limiter les coûts.</p>
+<p style="font-size:12px;color:#4A2820;line-height:1.7;margin-bottom:14px">Le processus de recrutement correspond à une suite d'étapes successives que l'employeur doit appliquer, depuis l'identification de ses besoins jusqu'à l'intégration des nouveaux salariés.</p>
+${[
+  ["1. Diagnostic des besoins","Diagnostic <strong>qualitatif et quantitatif</strong> des besoins en recrutement : comparaison entre la situation actuelle et les besoins futurs."],
+  ["2. Formalisation des besoins","Choix du type de <strong>contrat de travail</strong>. Création d'une <strong>fiche de poste</strong> et d'un <strong>profil de poste</strong>."],
+  ["3. Choix des modes et canaux","Choix du <strong>mode de recrutement</strong> : interne et/ou externe. Utilisation des <strong>canaux de diffusion</strong> traditionnels (Pôle Emploi, APEC, Jobboards…) et/ou des réseaux sociaux."],
+  ["4. Rédaction de l'annonce","Prise en compte des contraintes réglementaires. Définition du contenu et adaptation de la forme selon le ou les canaux utilisés."],
+  ["5. Réception des candidatures","Réception des candidatures dans les délais impartis."],
+  ["6. Présélection des candidatures","Tri des CV et lettres de motivation. Tests psychotechniques, entretien téléphonique ou en visio-conférence. Sélection des candidats."],
+  ["7. Entretiens de recrutement","Entretiens collectifs et/ou individuels classiques. Sélection finale du candidat."],
+  ["8. Intégration du candidat","Information du candidat sélectionné. Signature du contrat de travail. Accompagnement et formation du nouveau salarié. Suivi de l'intégration."]
+].map((s,i)=>`<div style="display:flex;border-radius:10px;overflow:hidden;border:1px solid #E8A89E;margin-bottom:7px">
+  <div style="background:${i%2===0?'#D94F3D':'#A83020'};padding:10px 12px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:110px;max-width:110px">
+    <span style="font-family:Georgia,serif;font-size:11px;font-weight:700;color:#fff;line-height:1.3">${s[0]}</span>
+  </div>
+  <div style="background:#F9EAE8;padding:10px 13px;font-size:11px;color:#4A2820;line-height:1.65;flex:1">${s[1]}</div>
+</div>`).join('')}
+</div>`
+  },
+  {
+    id: 2, num: "2", matiere: "Management de l'équipe commerciale",
+    name: "La Détermination des Besoins en Recrutement",
+    content: `<div style="font-family:sans-serif;padding:4px">
+<p style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#D94F3D;margin-bottom:8px">Fiche 2 — Management de l'équipe commerciale</p>
+<h2 style="font-family:Georgia,serif;font-size:22px;font-weight:900;color:#1A0F0C;margin-bottom:10px">La Détermination des Besoins en Recrutement</h2>
+<p style="font-size:12px;color:#4A2820;line-height:1.7;margin-bottom:14px">Le manageur doit apprécier son <strong>besoin en recrutement</strong>, tant au niveau quantitatif (taille de l'effectif) que qualitatif (compétences nécessaires).</p>
+
+<div style="background:white;border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid #E8A89E">
+<h3 style="font-family:Georgia,serif;font-size:16px;color:#1A0F0C;margin-bottom:10px;display:flex;align-items:center;gap:8px"><span style="background:#D94F3D;color:white;width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900">1</span> L'équipe commerciale</h3>
+<p style="font-size:12px;color:#4A2820;line-height:1.7;margin-bottom:10px">L'équipe commerciale se compose du <strong>front-office</strong> (personnel en contact avec le client) et du <strong>back-office</strong> (personnel en appui).</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+  <div style="background:#FEF6E4;border:1px solid #F0D090;border-radius:10px;padding:11px">
+    <div style="font-family:Georgia,serif;font-size:12px;font-weight:700;color:#8A6200;margin-bottom:5px">📋 Front-office</div>
+    <p style="font-size:11px;color:#4A2820;line-height:1.5">Personnel en <strong>contact direct</strong> avec le client : vendeurs, conseillers commerciaux.</p>
+  </div>
+  <div style="background:#F9EAE8;border:1px solid #E8A89E;border-radius:10px;padding:11px">
+    <div style="font-family:Georgia,serif;font-size:12px;font-weight:700;color:#A83020;margin-bottom:5px">💼 Back-office</div>
+    <p style="font-size:11px;color:#4A2820;line-height:1.5">Personnel en <strong>appui et soutien</strong> : logistique, administration, services supports.</p>
+  </div>
+</div>
+</div>
+
+<div style="background:white;border-radius:14px;padding:16px;border:1px solid #E8A89E">
+<h3 style="font-family:Georgia,serif;font-size:16px;color:#1A0F0C;margin-bottom:10px;display:flex;align-items:center;gap:8px"><span style="background:#D94F3D;color:white;width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900">2</span> L'évaluation du besoin</h3>
+<p style="font-size:12px;color:#4A2820;line-height:1.7;margin-bottom:10px">Le besoin en recrutement peut naître de la <strong>croissance</strong> de l'unité commerciale, du <em>turn-over</em>, ou d'un besoin en <strong>compétences nouvelles</strong>.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+  <div style="background:#FEF6E4;border:1px solid #F0D090;border-radius:10px;padding:11px">
+    <div style="font-family:Georgia,serif;font-size:12px;font-weight:700;color:#8A6200;margin-bottom:5px">a. Diagnostic quantitatif</div>
+    <p style="font-size:11px;color:#4A2820;line-height:1.5">Évaluation du nombre de personnes à recruter :<br><strong>Besoins − Ressources</strong></p>
+  </div>
+  <div style="background:#F9EAE8;border:1px solid #E8A89E;border-radius:10px;padding:11px">
+    <div style="font-family:Georgia,serif;font-size:12px;font-weight:700;color:#A83020;margin-bottom:5px">b. Diagnostic qualitatif</div>
+    <p style="font-size:11px;color:#4A2820;line-height:1.5">Besoins en <strong>compétences</strong> : organigramme, ROME, référentiel de compétences.</p>
+  </div>
+</div>
+</div>
+</div>`
+  },
+  {
+    id: 3, num: "3", matiere: "Management de l'équipe commerciale",
+    name: "La Fiche de Poste et le Profil de Poste",
+    content: `<div style="font-family:sans-serif;padding:4px">
+<p style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#D94F3D;margin-bottom:8px">Fiche 3 — Management de l'équipe commerciale</p>
+<h2 style="font-family:Georgia,serif;font-size:22px;font-weight:900;color:#1A0F0C;margin-bottom:10px">La Fiche de Poste et le Profil de Poste</h2>
+
+<div style="background:white;border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid #E8A89E">
+<h3 style="font-family:Georgia,serif;font-size:16px;color:#1A0F0C;margin-bottom:10px;display:flex;align-items:center;gap:8px"><span style="background:#D94F3D;color:white;width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900">1</span> La fiche de poste</h3>
+<p style="font-size:12px;color:#4A2820;line-height:1.7;margin-bottom:10px">Outil essentiel pour lancer le recrutement. Elle détermine les <strong>caractéristiques du poste</strong>, les <strong>responsabilités</strong> et <strong>missions</strong> confiées au futur salarié.</p>
+<table style="width:100%;border-collapse:collapse;font-size:11px;border:1px solid #E8A89E;border-radius:10px;overflow:hidden">
+${[["Intitulé","Vendeur-conseil"],["Statut","Salarié"],["Supérieur","Chef de rayon / chef de secteur"],["Missions","Accueillir · Fidéliser · Garantir la qualité · Participer à la performance"],["Conditions","CDD 3 mois · 35h · SMIC · Mobilité géographique"],["Savoirs","Formation en vente ou relation client"],["Savoir-faire","Première expérience dans la vente requise"],["Savoir-être","Écoute · Esprit d'équipe · Ponctualité · Amabilité"]].map(r=>`<tr><td style="background:#F9EAE8;color:#A83020;font-weight:700;font-size:10px;padding:7px 10px;border-bottom:1px solid #F0E0DC;width:100px;vertical-align:top">${r[0]}</td><td style="padding:7px 10px;color:#4A2820;font-weight:300;border-bottom:1px solid #F0E0DC;line-height:1.55">${r[1]}</td></tr>`).join('')}
+</table>
+</div>
+
+<div style="background:white;border-radius:14px;padding:16px;border:1px solid #E8A89E">
+<h3 style="font-family:Georgia,serif;font-size:16px;color:#1A0F0C;margin-bottom:10px;display:flex;align-items:center;gap:8px"><span style="background:#D94F3D;color:white;width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900">2</span> Le profil de poste</h3>
+<p style="font-size:12px;color:#4A2820;line-height:1.7;margin-bottom:10px">Établit le <strong>profil complet du candidat idéal</strong> : compétences, aptitudes, qualités, formation et expérience requises.</p>
+<table style="width:100%;border-collapse:collapse;font-size:11px;border:1px solid #E8A89E;border-radius:10px;overflow:hidden">
+${[["Formation","BTS MCO ou NDRC / DUT Techniques de commercialisation"],["Expérience","Première expérience dans la vente requise"],["Compétences","Sens du relationnel · Écoute · Bonne présentation · Esprit d'équipe"],["Qualités","Sérieux · Rigueur · Ponctualité · Polyvalence"]].map(r=>`<tr><td style="background:#F9EAE8;color:#A83020;font-weight:700;font-size:10px;padding:7px 10px;border-bottom:1px solid #F0E0DC;width:100px;vertical-align:top">${r[0]}</td><td style="padding:7px 10px;color:#4A2820;font-weight:300;border-bottom:1px solid #F0E0DC;line-height:1.55">${r[1]}</td></tr>`).join('')}
+</table>
+</div>
+</div>`
+  },
+  {
+    id: 38, num: "38", matiere: "Management de l'équipe commerciale",
+    name: "Le Management des Risques",
+    content: `<div style="font-family:sans-serif;padding:4px">
+<p style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#D94F3D;margin-bottom:8px">Fiche 38 — Management de l'équipe commerciale</p>
+<h2 style="font-family:Georgia,serif;font-size:22px;font-weight:900;color:#1A0F0C;margin-bottom:10px">Le Management des Risques</h2>
+<p style="font-size:12px;color:#4A2820;line-height:1.7;margin-bottom:14px">Le <strong>management des risques</strong> a pour objectif d'éviter la survenue d'une crise dans l'entreprise. Lorsque la crise apparaît malgré tout, il faut réagir rapidement et mettre en place un <strong>plan d'action</strong>.</p>
+
+<div style="background:white;border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid #E8A89E">
+<h3 style="font-family:Georgia,serif;font-size:16px;color:#1A0F0C;margin-bottom:10px;display:flex;align-items:center;gap:8px"><span style="background:#D94F3D;color:white;width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900">1</span> La gestion des risques</h3>
+<p style="font-size:12px;color:#4A2820;line-height:1.7;margin-bottom:10px">Le management des risques contribue à instaurer davantage de <strong>confiance</strong> et constitue une aide à la prise de décision. Il consiste à identifier les risques et à prévoir des plans d'action pour les maîtriser.</p>
+<div style="display:flex;flex-direction:column;gap:7px">
+  ${[["1️⃣ Élaboration du plan","Identification, évaluation (gravité, probabilité), maîtrise des risques (prévention et protection)"],["2️⃣ Mise en place du DUERP","Document unique d'évaluation des risques professionnels"],["3️⃣ Communication","Informer les salariés sur les risques potentiels et le respect des consignes de sécurité"]].map(s=>`<div style="background:#F9EAE8;border:1px solid #E8A89E;border-radius:10px;padding:10px 13px"><div style="font-size:11px;font-weight:700;color:#A83020;margin-bottom:3px">${s[0]}</div><div style="font-size:11px;color:#4A2820;line-height:1.55">${s[1]}</div></div>`).join('')}
+</div>
+</div>
+
+<div style="background:white;border-radius:14px;padding:16px;border:1px solid #E8A89E">
+<h3 style="font-family:Georgia,serif;font-size:16px;color:#1A0F0C;margin-bottom:10px;display:flex;align-items:center;gap:8px"><span style="background:#D94F3D;color:white;width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900">2</span> La gestion d'une situation de crise</h3>
+<p style="font-size:12px;color:#4A2820;line-height:1.7;margin-bottom:10px">La crise est la réalisation d'un risque ou d'un événement imprévu. Le manageur met en place un <strong>plan opérationnel de gestion de crise</strong> et un <strong>plan de communication</strong>.</p>
+<table style="width:100%;border-collapse:collapse;font-size:11px;border:1px solid #E8A89E;border-radius:10px;overflow:hidden">
+  <tr>
+    <td style="background:#F9EAE8;color:#A83020;font-weight:700;font-size:10px;padding:7px 10px;border-bottom:1px solid #F0E0DC;width:110px;vertical-align:top">Plan opérationnel de gestion de crise</td>
+    <td style="padding:7px 10px;color:#4A2820;font-weight:300;border-bottom:1px solid #F0E0DC;line-height:1.7">
+      – Mettre en place une cellule de crise<br>
+      – Gérer le processus, prendre des décisions<br>
+      – Tenir un journal pour le retour d'expérience<br>
+      – Évaluer le plan après la crise
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#F9EAE8;color:#A83020;font-weight:700;font-size:10px;padding:7px 10px;width:110px;vertical-align:top">Communication de crise</td>
+    <td style="padding:7px 10px;color:#4A2820;font-weight:300;line-height:1.7">
+      <strong>Organiser :</strong> réagir à l'urgence · communiquer en interne et externe · accompagner la gestion de crise<br><br>
+      <strong>Plan de communication :</strong> identifier la cible · déterminer les objectifs · définir les moyens et actions
+    </td>
+  </tr>
+</table>
+</div>
+</div>`
+  }
+];
+
+let currentIndex = 0;
+
+function renderHome(filter = '') {
+  const q = filter.toLowerCase();
+  const filtered = FICHES.filter(f =>
+    f.name.toLowerCase().includes(q) ||
+    f.matiere.toLowerCase().includes(q) ||
+    String(f.num).includes(q)
+  );
+
+  const groups = {};
+  filtered.forEach(f => {
+    if (!groups[f.matiere]) groups[f.matiere] = [];
+    groups[f.matiere].push(f);
+  });
+
+  let html = '';
+  if (filtered.length === 0) {
+    html = `<div class="empty">Aucune fiche trouvée pour "${filter}"</div>`;
+  } else {
+    Object.keys(groups).sort().forEach(mat => {
+      html += `<div class="matiere-section">
+        <div class="matiere-label">${mat} <span class="matiere-count">${groups[mat].length}</span></div>`;
+      groups[mat].forEach(f => {
+        const idx = FICHES.indexOf(f);
+        html += `<div class="fiche-card" onclick="openFiche(${idx})">
+          <div class="fiche-num">${f.num}</div>
+          <div class="fiche-info">
+            <div class="fiche-name">${f.name}</div>
+            <div class="fiche-sub">${f.matiere}</div>
+          </div>
+          <div class="fiche-arrow">›</div>
+        </div>`;
+      });
+      html += `</div>`;
+    });
+  }
+  document.getElementById('ficheList').innerHTML = html;
+}
+
+function openFiche(idx) {
+  currentIndex = idx;
+  const f = FICHES[idx];
+  document.getElementById('viewerTitle').textContent = f.name;
+  document.getElementById('ficheContent').innerHTML = `<div class="fiche-inner" style="padding:16px">${f.content}</div>`;
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === FICHES.length - 1;
+  document.getElementById('homeView').style.display = 'none';
+  const v = document.getElementById('viewerView');
+  v.style.display = 'flex';
+  v.scrollTop = 0;
+  document.getElementById('ficheContent').scrollTop = 0;
+}
+
+function navigate(dir) {
+  const next = currentIndex + dir;
+  if (next >= 0 && next < FICHES.length) openFiche(next);
+}
+
+function goHome() {
+  document.getElementById('viewerView').style.display = 'none';
+  document.getElementById('homeView').style.display = 'flex';
+}
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  renderHome(this.value);
+});
+
+renderHome();
+</script>
+</body>
+</html>
