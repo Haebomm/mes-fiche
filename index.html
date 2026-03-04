@@ -50,9 +50,14 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);min-height:100vh}
 .btn-back{background:rgba(255,255,255,.12);border:none;color:white;width:34px;height:34px;border-radius:9px;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1}
 .viewer-title{flex:1;font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:white;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .btn-print{background:var(--red);border:none;color:white;padding:7px 11px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;flex-shrink:0}
-.fiche-scroll{flex:1;overflow-y:auto;padding:14px;background:var(--bg)}
-.fiche-wrap{background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 14px rgba(180,60,40,.1);padding:0}
-.fiche-wrap body,.fiche-wrap .page{margin:0!important;padding:14px!important;width:100%!important;background:white!important}
+.fiche-scroll{flex:1;overflow-y:auto;padding:10px;background:var(--bg)}
+.fiche-wrap{background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 14px rgba(180,60,40,.1)}
+.fiche-wrap>div{width:100%!important;overflow-x:hidden}
+/* Force all content inside fiches to be responsive */
+.fiche-wrap *{max-width:100%!important;box-sizing:border-box!important}
+.fiche-wrap body,.fiche-wrap .page{margin:0!important;padding:12px!important;width:100%!important;background:white!important}
+/* Override A4 widths from original fiche CSS */
+.fiche-wrap style{display:none}
 .nav-bar{background:white;border-top:1px solid #F0E0DC;padding:10px 12px;display:flex;gap:8px;flex-shrink:0}
 .btn-nav{flex:1;padding:10px;border:1.5px solid var(--redborder);background:var(--redlight);color:var(--reddark);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
 .btn-nav:disabled{opacity:.3;cursor:default}
@@ -2972,10 +2977,20 @@ function openFiche(idx) {
   // Use a shadow container to avoid global style conflicts
   wrap.innerHTML = `<div style="padding:14px;background:white">${f.html}</div>`;
   
-  // Fix any width constraints from the original CSS
-  wrap.querySelectorAll('[style*="210mm"], [style*="width:210mm"]').forEach(el => {
-    el.style.width = '100%';
-    el.style.maxWidth = '100%';
+  // Fix 210mm width constraints from original A4 CSS
+  wrap.querySelectorAll('*').forEach(el => {
+    const s = el.getAttribute('style') || '';
+    if (s.includes('210mm')) {
+      el.style.width = '100%';
+      el.style.maxWidth = '100%';
+    }
+  });
+  // Override body/page width in embedded style tags
+  wrap.querySelectorAll('style').forEach(styleEl => {
+    styleEl.textContent = styleEl.textContent
+      .replace(/width:\s*210mm/g, 'width:100%')
+      .replace(/max-width:\s*210mm/g, 'max-width:100%')
+      .replace(/body\s*\{[^}]*\}/g, m => m.replace(/width:[^;]+;/g, 'width:100%;').replace(/padding:[^;]+;/g, 'padding:12px;'));
   });
   
   document.getElementById('btnPrev').disabled = idx === 0;
