@@ -4,14 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Mes Fiches BTS MCO</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mes Fiches">
+<meta name="theme-color" content="#1A0F0C">
+<link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--red:#D94F3D;--redlight:#F9EAE8;--redborder:#E8A89E;--reddark:#A83020;--dark:#1A0F0C;--bg:#F2E8E6}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);min-height:100vh}
 
+/* DESKTOP: centered phone-like layout */
+@media(min-width:640px){
+  body{display:flex;justify-content:center;background:#E8D8D5}
+  .home,.viewer{width:440px;box-shadow:0 0 60px rgba(0,0,0,.2);min-height:100vh}
+}
+
 /* HOME */
-.home{display:flex;flex-direction:column;min-height:100vh}
+.home{display:flex;flex-direction:column;min-height:100vh;width:100%}
 .topbar{background:var(--dark);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
 .topbar-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#fff}
 .topbar-title span{color:var(--red)}
